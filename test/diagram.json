@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "author": "Bhaskar Chetti",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 9.6, "left": -52.76, "attrs": {} },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 114,
+      "left": 141,
+      "rotate": 90,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 157.55,
+      "left": 67.2,
+      "attrs": { "value": "1000" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:2", "r1:1", "green", [ "h19.2", "v-9.6" ] ],
+    [ "r1:2", "led1:A", "green", [ "v-19.2", "h18" ] ],
+    [ "esp:GND.2", "led1:C", "black", [ "h67.2", "v86.4", "h28.8" ] ]
+  ],
+  "dependencies": {}
+}
